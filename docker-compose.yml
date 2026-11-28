@@ -1,0 +1,19 @@
+# Local MongoDB with Search and Vector Search (mongod + mongot in one container).
+services:
+  mongodb:
+    image: mongodb/mongodb-atlas-local:latest
+    container_name: booklab-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb-data:/data/db
+      - mongodb-config:/data/configdb
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ ping: 1 })"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  mongodb-data:
+  mongodb-config:

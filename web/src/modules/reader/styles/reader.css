@@ -1,7 +1,7 @@
 .reader { display: grid; min-height: 100vh; grid-template-columns: 17rem minmax(0, 1fr); grid-template-rows: auto 1fr; }
 
-.label { margin: 0; font: 0.75rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute); }
-.label .num { font-size: 1rem; letter-spacing: 0; color: var(--ember); }
+.reader .label { margin: 0; font: 0.75rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute); }
+.reader .label .num { font-size: 1rem; letter-spacing: 0; color: var(--ember); }
 
 .topbar {
   grid-column: 1 / -1; position: sticky; top: 0; z-index: 2; display: flex; gap: 1.25rem; align-items: center;
@@ -51,6 +51,11 @@
 .pager a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .pager [rel="next"] { margin-left: auto; text-align: right; }
 
+@media (max-width: 40rem) {
+  .topbar { gap: 0.5rem; padding: 0 0.75rem; }
+  .topbar .tool { gap: 0; padding: 0 0.625rem; font-size: 0; }
+  .topbar .tool svg { width: 1rem; height: 1rem; }
+}
 @media (max-width: 60rem) {
   .reader { grid-template-columns: minmax(0, 1fr); }
   .column { padding: 2.5rem 1.25rem 5rem; }

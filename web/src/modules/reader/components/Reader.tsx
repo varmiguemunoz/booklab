@@ -9,10 +9,10 @@ import "../styles/reader.css";
 import "../styles/content.css";
 import "../styles/code.css";
 
-type Props = { book: ReaderBook; chapters: ReaderChapter[]; home?: ReactNode };
+type Props = { book: ReaderBook; chapters: ReaderChapter[]; home?: ReactNode; tools?: ReactNode };
 
 // Shared by the app and the exported file: it never fetches, it only shows what it is given.
-export function Reader({ book, chapters, home }: Props) {
+export function Reader({ book, chapters, home, tools }: Props) {
   const reading = useReadingState(book.id, chapters);
   const index = chapters.findIndex((chapter) => chapterKey(chapter) === reading.chapterId);
 
@@ -21,6 +21,7 @@ export function Reader({ book, chapters, home }: Props) {
       <TopBar
         title={book.title}
         home={home}
+        tools={tools}
         percent={reading.percent}
         marked={reading.isMarked}
         onBookmark={reading.toggle}

@@ -5,5 +5,5 @@ export type Usage = {
   prices_checked: string;
   unpriced_models: string[];
   total: Spend;
-  by_task: Partial<Record<"suggest" | "convert" | "wrap", Spend>>;
+  by_task: Partial<Record<"suggest" | "convert" | "wrap" | "tutor" | "embed", Spend>>;
 };

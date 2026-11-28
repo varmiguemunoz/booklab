@@ -2,7 +2,7 @@
 
 import json
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from booklab import config
 
@@ -11,18 +11,25 @@ TOKENS_PER_PRICE = 1_000_000
 
 
 def record(book_id: str, task: str, model: str, tokens) -> None:
+    cached = tokens.input_tokens_details.cached_tokens
+    record_counts(book_id, task, model, tokens.input_tokens, cached, tokens.output_tokens)
+
+
+def record_counts(book_id, task, model, input_tokens, cached=0, output=0) -> dict:
+    """Appends one model call to the ledger and returns it with its cost."""
     entry = {
-        "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "at": datetime.now(UTC).isoformat(timespec="seconds"),
         "book": book_id,
         "task": task,
         "model": model,
-        "input": tokens.input_tokens,
-        "cached": tokens.input_tokens_details.cached_tokens,
-        "output": tokens.output_tokens,
+        "input": input_tokens,
+        "cached": cached,
+        "output": output,
     }
     config.BOOKS_DIR.mkdir(parents=True, exist_ok=True)
     with _ledger().open("a") as ledger:
         ledger.write(json.dumps(entry) + "\n")
+    return {**entry, "usd": _cost(entry, json.loads(PRICING_FILE.read_text()))}
 
 
 def summary() -> dict:
@@ -65,9 +72,8 @@ def _cost(entry: dict, pricing: dict) -> float:
 
 
 def _entries() -> list[dict]:
-    if not _ledger().exists():
-        return []
-    return [json.loads(line) for line in _ledger().read_text().splitlines() if line]
+    lines = _ledger().read_text().splitlines() if _ledger().exists() else []
+    return [json.loads(line) for line in lines if line]
 
 
 def _ledger():

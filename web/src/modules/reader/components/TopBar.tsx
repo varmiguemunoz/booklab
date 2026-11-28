@@ -5,12 +5,13 @@ import logoUrl from "../../../assets/logo.webp";
 type Props = {
   title: string;
   home?: ReactNode;
+  tools?: ReactNode;
   percent: number;
   marked: boolean;
   onBookmark: () => void;
 };
 
-export function TopBar({ title, home, percent, marked, onBookmark }: Props) {
+export function TopBar({ title, home, tools, percent, marked, onBookmark }: Props) {
   const label = marked ? "Quitar marcador de esta sección" : "Marcar esta sección";
   return (
     <header className="topbar">
@@ -22,6 +23,7 @@ export function TopBar({ title, home, percent, marked, onBookmark }: Props) {
       <span className="num topbar-progress" title="Leído">
         {percent}%
       </span>
+      {tools}
       <button
         type="button"
         className="tool"

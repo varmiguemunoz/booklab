@@ -14,6 +14,7 @@ export function SpendSummary() {
 
   const { total, by_task, since, prices_checked, unpriced_models } = usage.data;
   const translation = (by_task.convert ?? NOTHING).usd + (by_task.wrap ?? NOTHING).usd;
+  const tutor = (by_task.tutor ?? NOTHING).usd + (by_task.embed ?? NOTHING).usd;
 
   return (
     <section className="spend" aria-label="Gasto en inteligencia artificial">
@@ -25,6 +26,7 @@ export function SpendSummary() {
         <Figure label="Tokens de entrada" value={formatTokens(total.input)} />
         <Figure label="Tokens de salida" value={formatTokens(total.output)} />
         <Figure label="Traducción" value={formatUsd(translation)} />
+        <Figure label="Tutor" value={formatUsd(tutor)} />
         <Figure label="Sugerencias" value={formatUsd((by_task.suggest ?? NOTHING).usd)} />
       </dl>
       <p className="muted spend-note">

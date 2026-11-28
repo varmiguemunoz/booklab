@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { useBook } from "../../book/hooks/useBook";
 import { PageSkeleton } from "../../core/components/PageSkeleton";
 import { paths } from "../../core/lib/paths";
+import { TutorButton } from "../../tutor/components/TutorButton";
 import { Reader } from "../components/Reader";
 import { useChapters } from "../hooks/useChapters";
 
@@ -21,5 +22,12 @@ export function ReaderPage() {
       <LuArrowLeft aria-hidden="true" /> Libro
     </Link>
   );
-  return <Reader book={book.data} chapters={chapters.data} home={back} />;
+  return (
+    <Reader
+      book={book.data}
+      chapters={chapters.data}
+      home={back}
+      tools={<TutorButton bookId={bookId} />}
+    />
+  );
 }
