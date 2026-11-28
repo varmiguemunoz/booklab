@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ book.title }}</title>
+  {% if inline %}<style>{{ inline.css | safe }}</style>
+  {% else %}{% for sheet in ["fonts", "tokens", "reader", "content", "code"] %}
+  <link rel="stylesheet" href="/static/css/{{ sheet }}.css">{% endfor %}{% endif %}
+  <script>document.documentElement.dataset.theme = localStorage.getItem("booklab:theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");</script>
+</head>
+<body data-book="{{ book.id }}">
+  <header class="topbar">
+    <a class="brand" href="{{ '#' if inline else '/books/' ~ book.id }}"><img src="{{ inline.logo if inline else '/static/img/logo.webp' }}" alt="BookLab" width="18" height="21"></a>
+    <span class="topbar-title">{{ book.title }}</span>
+    <span class="num topbar-progress" data-progress title="Leído">0%</span>
+    <button type="button" class="tool" data-bookmark>Marcar</button>
+    <button type="button" class="tool" data-theme-toggle>Tema</button>
+  </header>
+  <details class="contents" open>
+    <summary>Contenido</summary>
+    <ol class="toc">{% for chapter in chapters %}
+      <li data-toc="c{{ chapter.n }}"><a href="#c{{ chapter.n }}"><span class="num">{{ chapter.n }}</span> {{ chapter.title }}</a>
+        <ol>{% for section in chapter.sections %}<li><a href="#{{ section.anchor }}">{{ section.title }}</a></li>{% endfor %}</ol>
+      </li>{% endfor %}
+    </ol>
+    <p class="label">Marcadores</p>
+    <ol class="bookmarks" data-bookmarks></ol>
+  </details>
+  <main class="column">
+    {% for chapter in chapters %}
+    <article class="chapter" id="c{{ chapter.n }}">
+      <header class="chapter-head">
+        <p class="label">Capítulo <span class="num">{{ chapter.n }}</span> · <span class="num">{{ chapter.minutes }}</span> min de lectura</p>
+        <h1>{{ chapter.title }}</h1>
+      </header>
+      {% for section in chapter.sections %}
+      <section id="{{ section.anchor }}" class="content">{{ section.html | safe if section.html else '<p class="pending">Esta sección se está generando.</p>' | safe }}</section>
+      {% endfor %}
+      {% if chapter.wrap %}<aside class="content chapter-wrap"><p class="label">Cierre del capítulo · Añadido por BookLab</p>{{ chapter.wrap | safe }}</aside>{% endif %}
+      <nav class="pager">
+        {% if loop.previtem %}<a href="#c{{ loop.previtem.n }}" rel="prev">← {{ loop.previtem.title }}</a>{% endif %}
+        {% if loop.nextitem %}<a href="#c{{ loop.nextitem.n }}" rel="next">{{ loop.nextitem.title }} →</a>{% endif %}
+      </nav>
+    </article>
+    {% else %}
+    <p class="pending">Todavía no hay capítulos procesados.</p>
+    {% endfor %}
+  </main>
+  {% if inline %}<script>{{ inline.js | safe }}</script>{% else %}<script src="/static/js/reader.js"></script>{% endif %}
+</body>
+</html>

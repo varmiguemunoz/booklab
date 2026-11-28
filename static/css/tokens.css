@@ -1,0 +1,80 @@
+:root {
+  --abyss: #100d1f;
+  --night: #171329;
+  --raised: #1e1937;
+  --line: #2e2750;
+  --star: #f7f5ff;
+  --ink: #c9c2de;
+  --mute: #a39cc0;
+  --ember: #f17a1a;
+  --ember-hover: #f58c35;
+  --ember-soft: #f5b27a;
+  --on-ember: #100d1f;
+  --parchment: #f1e1c9;
+  --teal: #23ccb7;
+  --coral: #f28b98;
+
+  --display: "Alfa Slab One", Georgia, serif;
+  --sans: "Fira Sans", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Fira Mono", ui-monospace, monospace;
+  --numeral: "Jersey 15", "Fira Mono", monospace;
+  --radius-sm: 6px;
+  --radius-lg: 14px;
+  --speed: 0.2s;
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --abyss: #efe6d6;
+  --night: #f6efe2;
+  --raised: #ece3d2;
+  --line: #d9cdb8;
+  --star: #1c1830;
+  --ink: #2a2438;
+  --mute: #5b5470;
+  --ember: #a8470b;
+  --ember-hover: #8f3c08;
+  --ember-soft: #a8470b;
+  --on-ember: #fff8ee;
+  --parchment: #7a4a12;
+  --teal: #0f7a6d;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--ink);
+  font: 400 1.0625rem / 1.65 var(--sans);
+  caret-color: var(--ember);
+  scrollbar-color: var(--line) transparent;
+}
+
+::selection {
+  background: var(--ember);
+  color: var(--on-ember);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.num {
+  font-family: var(--numeral);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --speed: 0s;
+  }
+}

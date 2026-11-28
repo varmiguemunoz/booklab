@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }} · BookLab{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/static/css/book.css">{% endblock %}
+{% block main %}
+{% set ready = report.chapters | selectattr("done") | list %}
+<header class="book-head">
+  <img class="cover" src="/books/{{ book.id }}/cover" alt="">
+  <div>
+    <h1 class="display">{{ book.title }}</h1>
+    <p class="muted">{{ book.author or "Autor desconocido" }} · <span class="num">{{ book.pages }}</span> páginas</p>
+    <p class="actions" data-read {% if not ready %}hidden{% endif %}>
+      <a class="button" href="/books/{{ book.id }}/read">Leer</a>
+      <a class="link" href="/books/{{ book.id }}/export">Exportar HTML</a>
+    </p>
+  </div>
+</header>
+
+{% if book.scanned %}<p class="error">Este PDF parece escaneado: no tiene texto que BookLab pueda leer.</p>{% endif %}
+
+<form class="goal" method="post" action="/books/{{ book.id }}/suggest" data-busy-form>
+  <label for="goal" class="title">¿Qué quieres aprender de este libro?</label>
+  <textarea id="goal" name="goal" rows="3" required
+    placeholder="Ej.: dominar punteros y memoria en C. Ya conozco la sintaxis básica.">{{ book.goal }}</textarea>
+  <button class="button{{ ' ghost' if book.goal }}" type="submit"
+    data-busy-label="Leyendo el índice…">{{ "Volver a sugerir" if book.goal else "Sugerir capítulos" }}</button>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+</form>
+
+<form method="post" action="/books/{{ book.id }}/process">
+  <ol class="chapters">
+    <li class="chapter-row chapters-head" aria-hidden="true"><span></span><span>Rel.</span><span>Capítulo</span><span>Páginas</span><span>Estado</span></li>
+    {% for chapter in book.chapters %}
+    <li class="chapter-row">
+      <input type="checkbox" name="chapter" value="{{ chapter.n }}" id="ch{{ chapter.n }}" {% if chapter.selected %}checked{% endif %}>
+      <span class="num relevance" data-level="{{ chapter.relevance }}"
+        title="Relevancia {{ chapter.relevance }} de 5">{{ chapter.relevance or "·" }}</span>
+      <label for="ch{{ chapter.n }}">
+        <span class="chapter-title">{{ chapter.title }}</span>
+        {% if chapter.why %}<span class="why">{{ chapter.why }}</span>{% endif %}
+      </label>
+      <span class="num muted">p. {{ chapter.start }}–{{ chapter.end }}</span>
+      <span class="phase" data-chapter="{{ chapter.n }}"></span>
+    </li>
+    {% endfor %}
+  </ol>
+  <footer class="action-bar">
+    <p class="status-line" data-status="{{ book.id }}" aria-live="polite"></p>
+    <span class="muted"><span class="num" data-selected-count>{{ book.chapters | selectattr("selected") | list | length }}</span> seleccionados</span>
+    <button class="button" type="submit">Procesar selección</button>
+  </footer>
+</form>
+{% endblock %}

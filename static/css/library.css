@@ -1,0 +1,28 @@
+.intro { padding: 4rem 0 3rem; }
+.dropzone {
+  position: relative; display: grid; gap: 0.25rem; place-content: center; text-align: center;
+  min-height: 9rem; border: 1px dashed rgb(163 156 192 / 0.4); border-radius: var(--radius-lg);
+  background: rgb(30 25 55 / 0.6); cursor: pointer; transition: border-color var(--speed);
+}
+.dropzone:hover, .dropzone:focus-within { border-color: var(--ember); }
+.dropzone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.dropzone-title { color: var(--star); font-weight: 600; }
+.dropzone-hint { color: var(--mute); font-size: 0.9375rem; }
+.import [data-busy], .import.is-busy [data-idle] { display: none; }
+.import.is-busy [data-busy] { display: inline; color: var(--ember-soft); }
+
+.shelf { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.shelf-row {
+  display: grid; grid-template-columns: 4rem 1fr auto; gap: 1.5rem; align-items: center;
+  padding: 1.25rem 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none;
+}
+.shelf-row:hover .title { color: var(--ember-soft); }
+.shelf-text { display: grid; gap: 0.25rem; }
+.figures { display: flex; gap: 2rem; margin: 0; }
+.figures dt { font: 0.75rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute); }
+.figures dd { margin: 0; font-size: 1.5rem; color: var(--star); }
+
+@media (max-width: 48rem) {
+  .shelf-row { grid-template-columns: 3.5rem 1fr; }
+  .figures { grid-column: 2; gap: 1.5rem; }
+}

@@ -1,0 +1,46 @@
+.content { font-size: 1.0625rem; line-height: 1.7; }
+.content > :first-child { margin-top: 2.5rem; }
+
+.content h2 { margin: 3.5rem 0 1rem; color: var(--star); font: 600 1.625rem / 1.25 var(--sans); text-wrap: balance; }
+.content h3 { margin: 2.5rem 0 0.75rem; color: var(--star); font: 600 1.25rem / 1.3 var(--sans); }
+.content h4 { margin: 2rem 0 0.5rem; color: var(--star); font: 600 1.0625rem / 1.4 var(--sans); }
+.content p, .content ul, .content ol { margin: 0 0 1.1em; }
+.content li { margin-bottom: 0.35em; }
+.content li::marker { color: var(--mute); }
+.content strong { color: var(--star); font-weight: 600; }
+.content a { color: var(--ember); text-underline-offset: 0.2em; }
+.content hr { margin: 3rem 0; border: 0; border-top: 1px solid var(--line); }
+
+.content :not(pre) > code {
+  padding: 0.1em 0.35em; border-radius: 4px; background: var(--raised);
+  color: var(--parchment); font: 0.9em var(--mono);
+}
+.content pre {
+  margin: 1.5rem 0; padding: 1.125rem 1.25rem; overflow-x: auto; border: 1px solid var(--line);
+  border-radius: var(--radius-sm); background: var(--raised); color: var(--ink);
+  font: 0.9rem / 1.6 var(--mono); tab-size: 4;
+}
+
+.content table { width: 100%; margin: 1.5rem 0; border-collapse: collapse; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.content th {
+  padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--mute); text-align: left;
+  color: var(--mute); font: 0.75rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+}
+.content td { padding: 0.625rem 0.75rem 0.625rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+
+.content blockquote, .chapter-wrap {
+  margin: 2rem 0; padding: 1.25rem 1.5rem; border: 1px solid var(--line);
+  border-radius: var(--radius-sm); background: rgb(241 122 26 / 0.04);
+}
+.content blockquote { font-style: italic; }
+.content blockquote::before { content: "Añadido por BookLab"; display: block; margin-bottom: 0.5rem; }
+.content blockquote::before, .chapter-wrap > .label {
+  color: var(--ember-soft); font: normal 0.75rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+}
+.content blockquote > :last-child, .chapter-wrap > :last-child { margin-bottom: 0; }
+.chapter-wrap { margin-top: 4rem; }
+.chapter-wrap h3:first-of-type { margin-top: 1rem; }
+
+@media (max-width: 60rem) {
+  .content table { display: block; overflow-x: auto; }
+}

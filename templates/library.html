@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block styles %}<link rel="stylesheet" href="/static/css/library.css">{% endblock %}
+{% block main %}
+<section class="intro">
+  <h1 class="display">Tu biblioteca</h1>
+  <p class="lead">Importar. Descubrir. Seleccionar. Aprender.</p>
+  <form class="import" action="/import" method="post" enctype="multipart/form-data">
+    <label class="dropzone">
+      <input type="file" name="pdf" accept="application/pdf" required>
+      <span class="dropzone-title">Importar un PDF</span>
+      <span class="dropzone-hint" data-idle>Arrástralo aquí o haz clic para elegirlo</span>
+      <span class="dropzone-hint" data-busy>Leyendo el índice del libro…</span>
+    </label>
+  </form>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+</section>
+
+{% if books %}
+<ul class="shelf">
+  {% for book in books %}
+  <li>
+    <a class="shelf-row" href="/books/{{ book.id }}">
+      <img class="cover" src="/books/{{ book.id }}/cover" alt="" loading="lazy">
+      <span class="shelf-text">
+        <span class="title">{{ book.title }}</span>
+        <span class="muted">{{ book.author or "Autor desconocido" }}</span>
+      </span>
+      <dl class="figures">
+        <div><dt>Capítulos</dt><dd class="num">{{ book.chapters | length }}</dd></div>
+        <div><dt>Procesado</dt><dd class="num">{{ book.progress }}%</dd></div>
+        <div><dt>Leído</dt><dd class="num" data-reading="{{ book.id }}">0%</dd></div>
+      </dl>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">Tu biblioteca está vacía. Importa un libro técnico en PDF para empezar.</p>
+{% endif %}
+{% endblock %}
