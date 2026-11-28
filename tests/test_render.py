@@ -44,8 +44,12 @@ def test_exports_keep_only_converted_sections(book):
     assert [s["title"] for s in sections] == ["Aritmética"]
 
 
-def test_exported_assets_embed_fonts_instead_of_linking_them():
-    assets = render.inline_assets()
-    assert "/static/" not in assets["css"]
-    assert "data:font/woff2;base64," in assets["css"]
-    assert assets["logo"].startswith("data:image/webp;base64,")
+def test_the_export_embeds_the_ready_chapters_in_the_compiled_reader(book, tmp_path, monkeypatch):
+    template = tmp_path / "export.html"
+    template.write_text('<script id="book" type="application/json">__BOOK__</script>')
+    monkeypatch.setattr(render, "EXPORT_TEMPLATE", template)
+    paths.write_text(paths.section(book["id"], 1, 1), "## Hola </script> adiós")
+    html = render.export_html(book)
+    assert "__BOOK__" not in html
+    assert html.count("</script>") == 1
+    assert '"anchor": "c1-s1"' in html

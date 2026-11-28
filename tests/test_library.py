@@ -37,8 +37,9 @@ def test_ids_cannot_escape_the_books_folder(books_dir):
 
 
 def test_picks_rate_and_select_chapters_and_store_the_goal(book):
-    picks = [{"n": 2, "relevance": 5, "why": "Aporta: punteros", "selected": True}]
+    picks = [{"n": 2, "title_es": "Punteros", "relevance": 5, "why": "Aporta: x", "selected": True}]
     library.apply_picks(book, "dominar punteros", picks)
+    assert [c["title_es"] for c in book["chapters"]] == ["", "Punteros"]
     assert [(c["relevance"], c["selected"]) for c in book["chapters"]] == [(0, False), (5, True)]
     assert book["goal"] == "dominar punteros"
 

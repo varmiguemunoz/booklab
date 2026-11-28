@@ -6,16 +6,37 @@
       "items": {
         "type": "object",
         "properties": {
-          "n": { "type": "integer" },
-          "relevance": { "type": "integer", "minimum": 1, "maximum": 5 },
-          "why": { "type": "string" },
-          "selected": { "type": "boolean" }
+          "n": {
+            "type": "integer"
+          },
+          "title_es": {
+            "type": "string"
+          },
+          "relevance": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "why": {
+            "type": "string"
+          },
+          "selected": {
+            "type": "boolean"
+          }
         },
-        "required": ["n", "relevance", "why", "selected"],
+        "required": [
+          "n",
+          "title_es",
+          "relevance",
+          "why",
+          "selected"
+        ],
         "additionalProperties": false
       }
     }
   },
-  "required": ["chapters"],
+  "required": [
+    "chapters"
+  ],
   "additionalProperties": false
 }

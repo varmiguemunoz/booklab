@@ -1,6 +1,6 @@
-"""Converted sections from Markdown to HTML, and the assets that make an export self-contained."""
+"""Converted sections from Markdown to HTML, and the self-contained export of a book."""
 
-import base64
+import json
 import math
 import re
 
@@ -12,9 +12,8 @@ from pygments.util import ClassNotFound
 
 from booklab import config, library, paths
 
-STATIC = config.ROOT / "static"
+EXPORT_TEMPLATE = config.ROOT / "web" / "dist-export" / "export.html"
 WORDS_PER_MINUTE = 200
-READER_CSS = ["fonts.css", "tokens.css", "reader.css", "content.css", "code.css"]
 
 
 def chapters(book: dict, ready_only: bool = False) -> list[dict]:
@@ -30,13 +29,12 @@ def to_html(markdown_text: str) -> str:
     return _markdown.render(markdown_text)
 
 
-def inline_assets() -> dict:
-    css = "\n".join((STATIC / "css" / name).read_text() for name in READER_CSS)
-    return {
-        "css": re.sub(r"url\(/static/fonts/([\w-]+\.woff2)\)", _font_url, css),
-        "js": (STATIC / "js" / "reader.js").read_text(),
-        "logo": _data_url(STATIC / "img" / "logo.webp", "image/webp"),
-    }
+def export_html(book: dict) -> str:
+    if not EXPORT_TEMPLATE.exists():
+        raise FileNotFoundError("Falta compilar la interfaz: ejecuta make build.")
+    data = {"book": book, "chapters": chapters(book, ready_only=True)}
+    payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    return EXPORT_TEMPLATE.read_text().replace("__BOOK__", payload, 1)
 
 
 def _chapter(book_id: str, chapter: dict) -> dict:
@@ -67,14 +65,6 @@ def _highlight(code: str, language: str, _attributes: str) -> str:
         return highlight(code, get_lexer_by_name(language), HtmlFormatter(nowrap=True))
     except ClassNotFound:
         return ""  # markdown-it then escapes the code as plain text
-
-
-def _font_url(match: re.Match) -> str:
-    return f"url({_data_url(STATIC / 'fonts' / match.group(1), 'font/woff2')})"
-
-
-def _data_url(path, mime_type: str) -> str:
-    return f"data:{mime_type};base64,{base64.b64encode(path.read_bytes()).decode()}"
 
 
 _markdown = MarkdownIt("commonmark", {"html": False, "highlight": _highlight}).enable("table")

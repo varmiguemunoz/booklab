@@ -5,3 +5,6 @@ __pycache__/
 .ruff_cache/
 .pytest_cache/
 .impeccable/config.local.json
+web/node_modules/
+web/dist/
+web/dist-export/

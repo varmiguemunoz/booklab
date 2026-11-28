@@ -5,8 +5,6 @@ import threading
 
 from booklab import ai, library, paths
 
-TAIL_CHARS = 1500
-
 _pending: queue.Queue = queue.Queue()
 _states: dict[str, dict] = {}
 
@@ -15,13 +13,13 @@ def start() -> None:
     threading.Thread(target=_work, daemon=True).start()
 
 
-def enqueue(book: dict) -> None:
+def enqueue(book: dict, only: int | None = None) -> None:
     state = _state(book["id"])
     state["error"] = None
-    for chapter in sorted(
-        library.selected_chapters(book), key=lambda chapter: -chapter["relevance"]
-    ):
-        if chapter["n"] not in state["queued"]:
+    by_relevance = sorted(library.selected_chapters(book), key=lambda c: -c["relevance"])
+    for chapter in by_relevance:
+        wanted = only is None or chapter["n"] == only
+        if wanted and chapter["n"] not in state["queued"]:
             state["queued"].add(chapter["n"])
             _pending.put((book["id"], chapter["n"]))
 
@@ -42,8 +40,8 @@ def process_chapter(book: dict, chapter: dict, convert=ai.convert_section, wrap=
         path = paths.section(book["id"], chapter["n"], section["n"])
         if not path.exists():
             _state(book["id"])["current"] = {"chapter": chapter["n"], "section": section["n"]}
-            previous_ending = converted[-1][-TAIL_CHARS:] if converted else ""
-            paths.write_text(path, convert(book, chapter, section, previous_ending))
+            previous_text = converted[-1] if converted else ""
+            paths.write_text(path, convert(book, chapter, section, previous_text))
         converted.append(path.read_text())
     wrap_path = paths.wrap(book["id"], chapter["n"])
     if not wrap_path.exists():

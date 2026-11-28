@@ -55,3 +55,13 @@ def test_the_report_shows_queued_and_finished_chapters(book):
     assert jobs.report(book)["chapters"] == [{"n": 1, "done": 0, "total": 3, "phase": "idle"}]
     jobs.enqueue(book)
     assert jobs.report(book)["chapters"][0]["phase"] == "queued"
+
+
+def test_regenerating_queues_only_that_chapter(book, monkeypatch):
+    queued = []
+    monkeypatch.setattr("booklab.jobs._pending.put", queued.append)
+    paths.write_text(paths.section(book["id"], 1, 1), "## Vieja")
+    paths.remove_chapter_files(book["id"], 1)
+    jobs.enqueue(book, only=1)
+    assert queued == [(book["id"], 1)]
+    assert not paths.section(book["id"], 1, 1).exists()

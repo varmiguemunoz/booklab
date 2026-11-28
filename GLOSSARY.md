@@ -19,3 +19,6 @@ The words BookLab uses in code, UI and docs. Use them exactly.
 | **Reading progress** | Lectura | How far the reader got. Lives in the browser's `localStorage`. |
 | **Reader** (`reader.html`) | Lector | The page where a book is read. The same page is exported. |
 | **Export** (`export/index.html`) | Exportar | A single self-contained HTML file of the book. |
+| **Spanish title** (`title_es`) | Título | The chapter title in Spanish, written by the model together with the picks. |
+| **Regenerate** (`regenerate`) | Regenerar | Delete a chapter's converted files and convert it again. |
+| **Usage** (`usage.jsonl`) | Gasto | One line per model call with its tokens; the cost is estimated with `pricing.json`. |

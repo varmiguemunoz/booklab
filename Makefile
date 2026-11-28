@@ -1,22 +1,39 @@
-CODE = app.py booklab templates static/js
-SOURCES = find app.py booklab templates static tests \
-	-name '*.py' -o -name '*.js' -o -name '*.html' -o -name '*.css'
+PYTHON_CODE = app.py api.py booklab
+WEB_CODE = web/src
+SOURCES = find app.py api.py booklab tests web/src web/*.ts \
+	-name '*.py' -o -name '*.ts' -o -name '*.tsx' -o -name '*.css'
 
-.PHONY: dev fmt check lines budget
+.PHONY: install dev dev-api dev-web build start fmt check lines budget
+
+install:
+	uv sync
+	cd web && npm install
 
 dev:
+	@$(MAKE) --no-print-directory -j2 dev-api dev-web
+
+dev-api:
 	uv run flask --app app run --debug --port 5050
+
+dev-web:
+	cd web && npm run dev
+
+build:
+	cd web && npm run build
+
+start: build
+	uv run flask --app app run --port 5050
 
 fmt:
 	uv run ruff format .
 	uv run ruff check --fix .
-	biome format --write static
+	cd web && npm run fmt
 
 check:
 	uv run ruff format --check .
 	uv run ruff check .
-	biome check static
 	uv run pytest -q
+	cd web && npm run check
 	@$(MAKE) --no-print-directory lines budget
 
 lines:
@@ -24,5 +41,6 @@ lines:
 		{ print "too long:", $$0; bad = 1 } END { exit bad }'
 
 budget:
-	@find $(CODE) -name '*.py' -o -name '*.js' -o -name '*.html' | xargs cat \
-		| grep -cvE '^\s*(#|//|$$)' | awk '{ print "code lines:", $$1; exit ($$1 > 700) }'
+	@find $(PYTHON_CODE) $(WEB_CODE) -name '*.py' -o -name '*.ts' -o -name '*.tsx' \
+		| grep -v '\.test\.ts' | xargs cat | grep -cvE '^\s*(#|//|$$)' \
+		| awk '{ print "code lines:", $$1; exit ($$1 > 1500) }'

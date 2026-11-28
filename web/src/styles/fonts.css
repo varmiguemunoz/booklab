@@ -1,0 +1,44 @@
+@font-face {
+  font-family: "Alfa Slab One";
+  src: url(../assets/fonts/AlfaSlabOne-Regular.woff2) format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fira Sans";
+  src: url(../assets/fonts/FiraSans-Regular.woff2) format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fira Sans";
+  src: url(../assets/fonts/FiraSans-Italic.woff2) format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fira Sans";
+  src: url(../assets/fonts/FiraSans-Medium.woff2) format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fira Sans";
+  src: url(../assets/fonts/FiraSans-SemiBold.woff2) format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fira Mono";
+  src: url(../assets/fonts/FiraMono-Regular.woff2) format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Jersey 15";
+  src: url(../assets/fonts/Jersey15-Regular.woff2) format("woff2");
+  font-display: swap;
+}

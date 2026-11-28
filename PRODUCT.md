@@ -8,9 +8,10 @@ web
 
 ## Stack
 
-Python + Flask, server-rendered Jinja templates, plain CSS and a little vanilla JS. PyMuPDF for
-PDFs, the OpenAI API for the model, markdown-it-py + Pygments for rendering. Runs locally on a
-MacBook Air M1. Chosen by the user: lightweight, no build step, no node_modules.
+Python + Flask as a JSON API; React + TypeScript built with Vite for the interface, with
+TanStack Query for server data; plain CSS. PyMuPDF for PDFs, the OpenAI API for the model,
+markdown-it-py + Pygments for rendering. Runs locally on a MacBook Air M1. The user moved the
+interface to React + Vite in the second iteration.
 
 ## Users
 
@@ -45,9 +46,12 @@ are opened from Finder in any browser, offline.
   processing progress and reading progress.
 - Goal → chapter picks with relevance and reason → editable selection.
 - Per-section conversion in a background queue that resumes after a restart.
-- Reader: table of contents, chapter navigation, dark and light themes, bookmarks, reading
-  progress, tables, syntax-highlighted code.
-- Export: one self-contained `index.html`.
+- Reader: table of contents, chapter navigation, bookmarks, reading progress, tables,
+  syntax-highlighted code. One light theme only, by the user's choice.
+- Export: one self-contained `<id>.html`.
+- Conversion explains each topic for someone seeing it for the first time, with no English
+  terms in parentheses; any chapter can be regenerated.
+- Library shows tokens used and estimated money spent on OpenAI, total and per book.
 - Data lives in `books/` inside the repo, never committed.
 - Out of scope for v1: OCR of scanned PDFs, extracting figures (referenced by page instead),
   rendered math (kept as text), search, user notes.
@@ -73,7 +77,7 @@ books in the UI.
 
 ## Accessibility & Inclusion
 
-WCAG AA contrast in both themes, full keyboard navigation in the reader, visible focus, and
-respect for `prefers-reduced-motion` and `prefers-color-scheme`.
+WCAG AA contrast, full keyboard navigation in the reader, visible focus, and
+respect for `prefers-reduced-motion`.
 
 <!-- Inferred from the user's written brief, without an interview round: the user asked to proceed. -->

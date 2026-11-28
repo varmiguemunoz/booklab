@@ -1,25 +1,20 @@
 ---
-description: Lámpara nocturna. BookLab's library and reader. The night of Atlas nocturno lit by one warm reading lamp, the orange of the logo.
+description: Papel. BookLab's library, book page and reader on warm paper, with one rust accent taken from the logo's orange.
 colors:
-  abyss: "#100d1f"
-  night: "#171329"
-  night-raised: "#1e1937"
-  line: "#2e2750"
-  star: "#f7f5ff"
-  ink: "#c9c2de"
-  mute: "#a39cc0"
-  ember: "#f17a1a"
-  ember-hover: "#f58c35"
-  ember-soft: "#f5b27a"
-  parchment: "#f1e1c9"
-  teal: "#23ccb7"
-  coral: "#f28b98"
   paper: "#f6efe2"
-  paper-raised: "#ece3d2"
-  paper-line: "#d9cdb8"
-  paper-ink: "#2a2438"
-  paper-mute: "#5b5470"
-  paper-ember: "#a8470b"
+  paper-deep: "#efe6d6"
+  raised: "#ece3d2"
+  line: "#d9cdb8"
+  ink-strong: "#1c1830"
+  ink: "#2a2438"
+  mute: "#5b5470"
+  ember: "#a8470b"
+  ember-hover: "#8f3c08"
+  on-ember: "#fff8ee"
+  code-ink: "#7a4a12"
+  teal: "#0f7a6d"
+  coral: "#b4233c"
+  logo-ground: "#100d1f"
 typography:
   display:
     fontFamily: "Alfa Slab One, Georgia, serif"
@@ -63,41 +58,34 @@ spacing:
   wrap: "1200px"
 ---
 
-# Design System: BookLab · Lámpara nocturna
+# Design System: BookLab · Papel
 
 ## Overview
 
-BookLab is read at night, so it inherits the night of Atlas nocturno and adds one thing: a warm
-reading lamp, the orange of the logo. Darkness and restraint give focus; the lamp marks the one
-place to act or the number that matters. Library and book page are **Operate** surfaces (get the
-book ready); the reader is a **Read** surface (understand the book). The world owns the frame,
-never the reading column.
+BookLab is a place to read long technical texts for hours, so everything sits on warm paper with
+dark ink, like a well-printed technical book. One accent, a rust tone darkened from the logo's
+orange, marks the single place to act and the numbers that matter. Library and book page are
+**Operate** surfaces (get the book ready); the reader is a **Read** surface (understand the book).
+There is one theme only: no dark mode and no theme switch.
 
 ## Colors
 
 ### Proportion (binding)
 
-- Night, about 85%: abyss, night, night-raised (code blocks, the import zone).
-- Starlight, about 10%: star for headings, ink for reading (10.6:1 on night), mute for fine print
-  (7.0:1).
-- Ember #F17A1A, about 3%: the primary button (with abyss text, 6.9:1), links, focus rings, the
-  progress line. Never a filled band, never white text on ember (2.6:1).
-- Ember-soft: hover on links, the "Añadido por BookLab" label.
-- Teal, under 1%: only the live dot while a chapter is converting.
-- Coral: errors only.
-- Purple from Atlas nocturno is retired: 2.7:1 on night fails AA.
-
-### Paper theme (reader, light)
-
-Paper ground, paper-ink text (13:1), paper-mute (6.2:1), paper-ember for links and the lamp
-(5.1:1). Same layout, same type. Chosen by `prefers-color-scheme` the first time, then by the
-reader's toggle.
+- Paper, about 85%: paper (page), paper-deep (top bar, sticky action bar), raised (code blocks,
+  inputs, import zone).
+- Ink, about 12%: ink-strong for headings (15:1 on paper), ink for reading (13:1), mute for fine
+  print (6.2:1).
+- Ember #A8470B, about 3%: the primary button (with on-ember text, 5.6:1), links, focus rings,
+  relevance 4–5, the "Añadido por BookLab" label (5.1:1 on paper).
+- Teal: only the live dot and the running state while a chapter is converting (4.6:1).
+- Coral: errors only (5.7:1).
 
 ### Named rules
 
-- One action color: ember.
-- The logo keeps its own cream and orange; never recolor or stretch it.
-- No starfield or glow inside the reader; the frame may carry it, the column never.
+- One action color: ember. Never white text on the logo's bright orange (2.6:1).
+- The logo keeps its own cream and orange on a small logo-ground plate; never recolor or stretch it.
+- No texture or glow inside the reading column; the frame may carry a faint warm glow.
 
 ## Typography
 
@@ -126,14 +114,14 @@ sección 2 de 5", with the teal live dot. It appears on the book page and nowher
 ### Margin note (signature)
 
 Content added by BookLab is set as a note: a full hairline frame in line, a small uppercase
-label "Añadido por BookLab" in ember-soft, text in italic ink. The chapter wrap uses the same
+label "Añadido por BookLab" in ember, text in italic ink. The chapter wrap uses the same
 treatment at full width.
 
 ### Code
 
-Fira Mono on night-raised, hairline border, rounded sm, horizontal scroll, never wrapped.
-Syntax colors from the palette: keywords ember-soft, strings teal, comments mute italic, numbers
-parchment.
+Fira Mono on raised, hairline border, rounded sm, horizontal scroll, never wrapped.
+Syntax colors from the palette: keywords ember, strings dark teal, comments mute italic, numbers
+code-ink.
 
 ### Tables
 
@@ -152,4 +140,5 @@ No boxes: hairline rules between rows, head in label type.
 - Don't put eyebrows or kickers above headings.
 - Don't box content in cards; separate with hairlines and space.
 - Don't use ember for large areas, or teal for anything that is not live.
+- Don't add a dark theme or a theme switch.
 - Don't invent books, numbers or testimonials in empty states.

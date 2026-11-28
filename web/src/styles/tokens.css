@@ -1,0 +1,63 @@
+:root {
+  --paper: #f6efe2;
+  --paper-deep: #efe6d6;
+  --raised: #ece3d2;
+  --line: #d9cdb8;
+  --ink-strong: #1c1830;
+  --ink: #2a2438;
+  --mute: #5b5470;
+  --ember: #a8470b;
+  --ember-hover: #8f3c08;
+  --on-ember: #fff8ee;
+  --code-ink: #7a4a12;
+  --teal: #0f7a6d;
+  --coral: #b4233c;
+  --logo-ground: #100d1f;
+
+  --display: "Alfa Slab One", Georgia, serif;
+  --sans: "Fira Sans", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Fira Mono", ui-monospace, monospace;
+  --numeral: "Jersey 15", "Fira Mono", monospace;
+  --radius-sm: 6px;
+  --radius-lg: 14px;
+  --speed: 0.2s;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem / 1.65 var(--sans);
+  caret-color: var(--ember);
+  scrollbar-color: var(--line) transparent;
+}
+
+::selection {
+  background: var(--ember);
+  color: var(--on-ember);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.num {
+  font-family: var(--numeral);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --speed: 0s;
+  }
+}
