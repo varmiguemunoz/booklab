@@ -1,17 +1,14 @@
+import "./modules/core/styles/fonts.css";
+import "./modules/core/styles/tokens.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { Reader } from "./reader/Reader";
-import "./styles/fonts.css";
-import "./styles/tokens.css";
-import "./styles/reader.css";
-import "./styles/content.css";
-import "./styles/code.css";
-import type { Book, ReaderChapter } from "./types";
+import { Reader } from "./modules/reader/components/Reader";
+import type { ReaderBook, ReaderChapter } from "./modules/reader/types";
 
 // The exported file carries its book as JSON, written by render.export_html.
 const embedded = document.getElementById("book") as HTMLElement;
 const { book, chapters } = JSON.parse(embedded.textContent ?? "") as {
-  book: Book;
+  book: ReaderBook;
   chapters: ReaderChapter[];
 };
 document.title = book.title;

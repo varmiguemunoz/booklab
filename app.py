@@ -4,11 +4,13 @@ from flask import Flask, send_from_directory
 
 from api import api
 from booklab import ai, config, jobs
+from queue_api import queue_api
 
 WEB_DIST = config.ROOT / "web" / "dist"
 
 app = Flask(__name__, static_folder=None)
 app.register_blueprint(api)
+app.register_blueprint(queue_api)
 app.register_error_handler(FileNotFoundError, lambda error: ({"error": str(error)}, 404))
 app.register_error_handler(ai.AIError, lambda error: ({"error": str(error)}, 502))
 jobs.start()
