@@ -1,0 +1,5 @@
+.spend { display: flex; flex-wrap: wrap; gap: 1rem 3rem; align-items: flex-end; padding: 0 0 2.5rem; }
+.spend-total { display: grid; gap: 0.25rem; margin: 0; }
+.spend-total .num { font-size: 2.75rem; line-height: 1; color: var(--ink-strong); }
+.spend-note { flex-basis: 100%; margin: 0; }
+.spend-skeleton { height: 9rem; margin-bottom: 3rem; }

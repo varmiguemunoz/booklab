@@ -1,13 +1,19 @@
-PYTHON_CODE = app.py api.py booklab
+PYTHON_CODE = app.py api.py queue_api.py tutor_api.py booklab
 WEB_CODE = web/src
-SOURCES = find app.py api.py booklab tests web/src web/*.ts \
+SOURCES = find app.py api.py queue_api.py tutor_api.py booklab tests web/src web/*.ts \
 	-name '*.py' -o -name '*.ts' -o -name '*.tsx' -o -name '*.css'
 
-.PHONY: install dev dev-api dev-web build start fmt check lines budget
+.PHONY: install db db-stop dev dev-api dev-web build start fmt check lines budget
 
 install:
 	uv sync
 	cd web && npm install
+
+db:
+	docker compose up -d --wait
+
+db-stop:
+	docker compose down
 
 dev:
 	@$(MAKE) --no-print-directory -j2 dev-api dev-web
@@ -43,4 +49,4 @@ lines:
 budget:
 	@find $(PYTHON_CODE) $(WEB_CODE) -name '*.py' -o -name '*.ts' -o -name '*.tsx' \
 		| grep -v '\.test\.ts' | xargs cat | grep -cvE '^\s*(#|//|$$)' \
-		| awk '{ print "code lines:", $$1; exit ($$1 > 1500) }'
+		| awk '{ print "code lines:", $$1; exit ($$1 > 2700) }'

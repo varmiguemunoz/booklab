@@ -68,12 +68,12 @@ def _ask(prompt: str, request: str, book_id: str, schema: dict | None = None) ->
     try:
         response = openai.OpenAI().responses.create(model=config.OPENAI_MODEL, **options)
     except openai.OpenAIError as error:
-        raise AIError(_explain(error)) from error
+        raise AIError(explain(error)) from error
     usage.record(book_id, prompt, config.OPENAI_MODEL, response.usage)
     return response.output_text
 
 
-def _explain(error: openai.OpenAIError) -> str:
+def explain(error: openai.OpenAIError) -> str:
     if isinstance(error, openai.AuthenticationError) or "api_key" in str(error):
         return "Falta OPENAI_API_KEY en el archivo .env o no es válida."
     return f"OpenAI respondió con un error: {error}"
